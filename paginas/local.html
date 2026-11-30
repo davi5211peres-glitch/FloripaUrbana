@@ -38,7 +38,7 @@
               <div class="estrelas">{% for n in range(5) %}{% if n < avaliacao.nota %}★{% else %}☆{% endif %}{% endfor %}</div>
               <p>{{ avaliacao.comentario }}</p>
               <small>{{ avaliacao.criada_em }}</small>
-              {% if session.get('usuario_id') == avaliacao.usuario_id and not is_admin %}
+              {% if avaliacao.pode_editar %}
                 <details><summary>Editar minha avaliação</summary>
                   <form class="avaliacao-form" method="post">
                     <input type="hidden" name="acao" value="editar_avaliacao">

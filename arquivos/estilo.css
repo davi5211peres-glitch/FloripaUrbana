@@ -176,7 +176,14 @@ a:hover {
   height:175px;
   object-fit:cover
 }
-.cartao div {
+.cartao {
+  display:flex;
+  flex-direction:column
+}
+.cartao>div {
+  display:flex;
+  flex:1;
+  flex-direction:column;
   padding:18px
 }
 .cartao h3,.formulario h2 {
@@ -187,6 +194,9 @@ a:hover {
 .cartao p,.vazio {
   color:#61736a;
   line-height:1.6
+}
+.cartao p {
+  flex:1
 }
 .cartao a {
   font-size:18px;

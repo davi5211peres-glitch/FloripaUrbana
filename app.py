@@ -3,6 +3,7 @@ import mysql.connector
 from mysql.connector import Error
 from werkzeug.security import check_password_hash, generate_password_hash
 import unicodedata
+from datetime import date, datetime, timedelta
 from config import MYSQL_CONFIG
 from mapa import LOCAIS, montar_mapa
 
@@ -281,11 +282,17 @@ def empresa_parceira(slug):
     if request.method == "POST":
         data = request.form.get("data", "").strip()
         try:
+            data_passeio = datetime.strptime(data, "%Y-%m-%d").date()
+        except ValueError:
+            data_passeio = None
+        try:
             pessoas = int(request.form.get("pessoas", "1"))
         except ValueError:
             pessoas = 0
-        if not data or not 1 <= pessoas <= 10:
-            flash("Escolha uma data e um grupo de 1 a 10 pessoas.", "erro")
+        if not data_passeio or data_passeio <= date.today():
+            flash("Escolha uma data futura válida para o passeio.", "erro")
+        elif not 1 <= pessoas <= 10:
+            flash("Escolha um grupo de 1 a 10 pessoas.", "erro")
         else:
             flash(
                 f"Simulação concluída: {pessoas} pessoa(s), data {data}. "
@@ -293,7 +300,7 @@ def empresa_parceira(slug):
                 "sucesso",
             )
         return redirect(url_for("empresa_parceira", slug=slug))
-    return render_template("empresa.html", empresa=empresa)
+    return render_template("empresa.html", empresa=empresa, primeira_data=date.today() + timedelta(days=1))
 
 
 @app.route("/local/<int:local_id>", methods=["GET", "POST"])
@@ -414,9 +421,12 @@ def detalhe_local(local_id):
     except Error as erro:
         app.logger.warning("Falha ao carregar avaliacoes: %s", erro)
         avaliacoes = []
+    usuario = usuario_atual() if session.get("usuario_id") else None
+    dono_id = usuario["id"] if usuario and not usuario["is_admin"] else None
+    for avaliacao in avaliacoes:
+        avaliacao["pode_editar"] = dono_id is not None and avaliacao["usuario_id"] == dono_id
     media = round(sum(int(item["nota"]) for item in avaliacoes) / len(avaliacoes), 1) if avaliacoes else 0
     rota = f'https://www.google.com/maps/dir/?api=1&destination={local["latitude"]},{local["longitude"]}'
-    usuario = usuario_atual() if session.get("usuario_id") else None
     return render_template("local.html", local=local, local_id=local_id, avaliacoes=avaliacoes, media=media, rota=rota, is_admin=bool(usuario and usuario["is_admin"]))
  
  
