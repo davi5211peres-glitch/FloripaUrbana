@@ -15,6 +15,7 @@
     {% if local %}
       <p class="sobretitulo">Guia de Florianópolis</p>
       <h1>{{ local.nome }}</h1>
+      {% if local.imagem %}<img class="imagem-detalhe" src="{{ url_for('static', filename=local.imagem) }}" alt="{{ local.nome }}">{% endif %}
       <section class="local-bloco">
         <h2>Sobre o lugar</h2>
         <p>{{ local.descricao }}</p>

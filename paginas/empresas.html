@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
   <style>
     .parceiros-intro{max-width:780px;margin-bottom:30px}
-    .aviso-demo{padding:14px 18px;background:#fff3d9;border:1px solid #e7c878;border-radius:9px;color:#614b1d;line-height:1.55}
     .grade-parceiros{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
     .parceiro{background:#fff;border:1px solid var(--areia);border-radius:14px;padding:22px;display:flex;flex-direction:column;align-items:flex-start}
     .simbolo-empresa{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:#e5f1ef;color:var(--petroleo);font-size:30px;font-weight:800;margin-bottom:14px}
@@ -28,7 +27,6 @@
       <p class="sobretitulo">Conheça Floripa acompanhado</p>
       <h1>Empresas parceiras</h1>
       <p>Encontre passeios guiados e explore Florianópolis com mais contexto, histórias e companhia.</p>
-      <p class="aviso-demo"><strong>Demonstração do projeto:</strong> roteiros e valores são ilustrativos. O pedido de passeio é uma simulação e não gera reserva nem cobrança.</p>
     </div>
     <div class="grade-parceiros">
       {% for empresa in empresas %}

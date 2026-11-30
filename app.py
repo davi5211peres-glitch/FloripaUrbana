@@ -105,10 +105,14 @@ def buscar_lugares(termo):
         return resultados
     try:
         pontos = consultar(
-            "SELECT id, nome FROM pontos_turisticos WHERE nome LIKE %s ORDER BY nome LIMIT 8",
+            "SELECT id, nome, imagem FROM pontos_turisticos WHERE nome LIKE %s ORDER BY nome LIMIT 8",
             (f"%{termo}%",), retornar=True,
         )
-        resultados.extend({"nome": ponto["nome"], "url": url_for("detalhe_ponto", ponto_id=ponto["id"])} for ponto in pontos)
+        resultados.extend({
+            "nome": ponto["nome"],
+            "url": url_for("detalhe_ponto", ponto_id=ponto["id"]),
+            "imagem_url": url_for("static", filename=f"imagens/{ponto['imagem']}") if ponto.get("imagem") else None,
+        } for ponto in pontos)
     except Error as erro:
         app.logger.warning("Falha na busca de pontos: %s", erro)
 
@@ -124,7 +128,11 @@ def buscar_lugares(termo):
             if not unicodedata.combining(caractere)
         )
         if termo_normalizado in nome_normalizado and nome.casefold() not in nomes_existentes:
-            resultados.append({"nome": nome, "url": url_for("detalhe_local", local_id=indice)})
+            resultados.append({
+                "nome": nome,
+                "url": url_for("detalhe_local", local_id=indice),
+                "imagem_url": url_for("static", filename=local["imagem"]) if local.get("imagem") else None,
+            })
             nomes_existentes.add(nome.casefold())
     return resultados[:10]
  
@@ -140,7 +148,7 @@ def inicio():
         app.logger.warning("Não foi possível carregar os pontos: %s", erro)
         pontos = []
     usuario = usuario_atual() if session.get("usuario_id") else None
-    return render_template("inicio.html", pontos=pontos, is_admin=bool(usuario and usuario["is_admin"]))
+    return render_template("inicio.html", pontos=pontos, destaques=LOCAIS[:3], is_admin=bool(usuario and usuario["is_admin"]))
 
 
 @app.route("/api/buscar")

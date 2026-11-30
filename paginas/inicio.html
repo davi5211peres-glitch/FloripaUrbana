@@ -36,19 +36,19 @@
     </section>
     <section class="secao">
       <div class="cabecalho-secao">
-        <div><p class="sobretitulo">Descobertas locais</p><h2>Pontos turísticos</h2></div>
+        <div><p class="sobretitulo">Descobertas locais</p><h2>Mais famosos da semana</h2></div>
         <a class="link-mapa" href="{{ url_for('mapa') }}">Ir para mapa →</a>
       </div>
-      {% if pontos %}
+      {% if destaques %}
       <div class="grade">
-        {% for ponto in pontos %}
+        {% for local in destaques %}
         <article class="cartao">
-          {% if ponto.imagem %}<img src="{{ url_for('static', filename='imagens/' ~ ponto.imagem) }}" alt="{{ ponto.nome }}">{% endif %}
-          <div><h3>{{ ponto.nome }}</h3><p>{{ ponto.descricao }}</p><a href="{{ url_for('detalhe_ponto', ponto_id=ponto.id) }}">Conhecer lugar →</a></div>
+          {% if local.imagem %}<img src="{{ url_for('static', filename=local.imagem) }}" alt="{{ local.nome }}">{% endif %}
+          <div><h3>{{ local.nome }}</h3><p>{{ local.descricao }}</p><a href="{{ url_for('detalhe_local', local_id=loop.index) }}">Conhecer lugar →</a></div>
         </article>
         {% endfor %}
       </div>
-      {% else %}<p class="vazio">Os pontos cadastrados aparecerão aqui. Acesse o mapa para explorar Florianópolis.</p>{% endif %}
+      {% else %}<p class="vazio">Acesse o mapa para explorar Florianópolis.</p>{% endif %}
     </section>
   </main>
   <footer>Floripa Urbana · Guia de lugares e cultura de Florianópolis</footer>

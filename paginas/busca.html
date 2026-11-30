@@ -6,14 +6,14 @@
   <title>Busca | Floripa Urbana</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
   <style>
-    .resultados-busca{max-width:850px}.resultado{padding:18px 0;border-bottom:1px solid #e0d7cf}.resultado h2{margin:0 0 6px;color:#285260}
+    .resultados-busca{max-width:850px}.resultado{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid #e0d7cf}.resultado img{width:150px;height:100px;object-fit:cover;border-radius:10px}.resultado h2{margin:0 0 6px;color:#285260}.resultado a{text-decoration:none}.resultado a:hover{text-decoration:underline}@media(max-width:520px){.resultado img{width:110px;height:82px}}
   </style>
 </head>
 <body>
   <header class="topo"><a class="marca" href="{{ url_for('inicio') }}">Floripa Urbana</a><nav><a href="{{ url_for('inicio') }}">Voltar ao início</a><a href="{{ url_for('empresas_parceiras') }}">Empresas parceiras</a></nav></header>
   <main class="secao resultados-busca">
     <p class="sobretitulo">Pesquisar lugares</p><h1>Resultados da busca</h1>
-    {% if resultados %}<p>{{ resultados|length }} resultado(s) para <strong>{{ termo }}</strong></p>{% for resultado in resultados %}<article class="resultado"><h2><a href="{{ resultado.url }}">{{ resultado.nome }}</a></h2></article>{% endfor %}{% elif termo %}<p>Nenhum lugar encontrado para <strong>{{ termo }}</strong>.</p>{% else %}<p>Digite o nome de um lugar para pesquisar.</p>{% endif %}
+    {% if resultados %}<p>{{ resultados|length }} resultado(s) para <strong>{{ termo }}</strong></p>{% for resultado in resultados %}<article class="resultado">{% if resultado.imagem_url %}<a href="{{ resultado.url }}"><img src="{{ resultado.imagem_url }}" alt="Foto de {{ resultado.nome }}"></a>{% endif %}<h2><a href="{{ resultado.url }}">{{ resultado.nome }}</a></h2></article>{% endfor %}{% elif termo %}<p>Nenhum lugar encontrado para <strong>{{ termo }}</strong>.</p>{% else %}<p>Digite o nome de um lugar para pesquisar.</p>{% endif %}
   </main>
   <footer>Floripa Urbana · Florianópolis, Santa Catarina</footer>
 </body>
